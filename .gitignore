@@ -1,0 +1,15 @@
+# Build artifacts
+build/
+Debug/
+Release/
+
+# STM32CubeIDE metadata
+.settings/
+*.launch
+
+# VS Code
+.vscode/*.log
+
+# OS files
+Thumbs.db
+.DS_Store
