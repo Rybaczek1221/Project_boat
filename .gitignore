@@ -10,6 +10,15 @@ Release/
 # VS Code
 .vscode/*.log
 
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Simulation outputs
+simulation_log.csv
+
 # OS files
 Thumbs.db
 .DS_Store

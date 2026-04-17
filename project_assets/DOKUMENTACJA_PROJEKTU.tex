@@ -1,0 +1,442 @@
+\documentclass[a4paper,12pt]{article}
+
+% =========================
+% Kodowanie i jezyk
+% =========================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{microtype}
+
+% =========================
+% Uklad strony i odstepy
+% =========================
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+
+% =========================
+% Matematyka i jednostki
+% =========================
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{siunitx}
+\sisetup{locale = DE}
+
+% =========================
+% Grafika, rysunki, tabele
+% =========================
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+
+% =========================
+% Listy, odnosniki, PDF
+% =========================
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\usepackage{url}
+
+% =========================
+% Naglowki i stopki
+% =========================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Systemy elektroniczne w mechatronice}
+\rhead{Projekt}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+
+% =========================
+% Tytuly sekcji
+% =========================
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries}{\thesection.}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection.}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection.}{0.7em}{}
+
+% =========================
+% Kod zrodlowy
+% =========================
+\usepackage{listings}
+\usepackage{courier}
+
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codeframe}{RGB}{220,220,220}
+\definecolor{codekw}{RGB}{0,70,140}
+\definecolor{codecom}{RGB}{0,120,70}
+\definecolor{codestr}{RGB}{160,50,20}
+
+\lstdefinestyle{CStyle}{
+    language=C,
+    inputencoding=utf8,
+    extendedchars=true,
+    basicstyle=\footnotesize\ttfamily,
+    keywordstyle=\color{codekw}\bfseries,
+    commentstyle=\color{codecom}\itshape,
+    stringstyle=\color{codestr},
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    numbers=left,
+    numberstyle=\scriptsize,
+    stepnumber=1,
+    numbersep=8pt,
+    tabsize=4,
+    showstringspaces=false,
+    breaklines=true,
+    captionpos=b,
+    literate=
+        {ą}{{\k{a}}}1
+        {ć}{{\'{c}}}1
+        {ę}{{\k{e}}}1
+        {ł}{{\l{}}}1
+        {ń}{{\'{n}}}1
+        {ó}{{\'{o}}}1
+        {ś}{{\'{s}}}1
+        {ż}{{\.{z}}}1
+        {ź}{{\'{z}}}1
+        {Ą}{{\k{A}}}1
+        {Ć}{{\'{C}}}1
+        {Ę}{{\k{E}}}1
+        {Ł}{{\L{}}}1
+        {Ń}{{\'{N}}}1
+        {Ó}{{\'{O}}}1
+        {Ś}{{\'{S}}}1
+        {Ż}{{\.{Z}}}1
+        {Ź}{{\'{Z}}}1
+}
+
+% =========================
+% Tcolorboxy
+% =========================
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{importantbox}{
+    colback=blue!4!white,
+    colframe=blue!55!black,
+    title=Uwagi projektowe,
+    fonttitle=\bfseries
+}
+
+\newtcolorbox{todobox}{
+    colback=yellow!8!white,
+    colframe=orange!70!black,
+    title=Do uzupelnienia,
+    fonttitle=\bfseries
+}
+
+% =========================
+% TikZ - schematy blokowe
+% =========================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit}
+
+% =========================
+% Dane dokumentu
+% =========================
+\title{\textbf{Projekt lodzionomicznego systemu sterowania\\modelem lodzi}}
+\author{Jaroslaw Rybak \\ nr albumu: 275773}
+\date{Wroclaw, 2026}
+
+\begin{document}
+
+% =========================
+% Strona tytulowa
+% =========================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+
+    {\Large \textbf{Politechnika Wroclawska}}\\[0.2cm]
+    {\large \textbf{Wydzial Elektroniki, Fotoniki i Mikrosystemow}}\\[2.5cm]
+
+    {\huge \textbf{Systemy elektroniczne w mechatronice}}\\[0.5cm]
+    {\LARGE Dokumentacja projektowa}\\[1.5cm]
+
+    {\Large \textbf{Projekt lodzionomicznego systemu sterowania modelem lodzi}}\\[3cm]
+
+    \begin{flushright}
+        \begin{tabular}{rl}
+            Autor: & Jaroslaw Rybak \\
+            Nr albumu: & 275773 \\
+            Kierunek: & Elektroniczne Systemy Mechatroniki \\
+            Prowadzacy: & dr inz. Krzysztof Kwoka \\
+        \end{tabular}
+    \end{flushright}
+
+    \vfill
+    {\large Wroclaw 2026}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Zalozenia koncepcyjne projektu}
+
+Celem projektu jest opracowanie i udokumentowanie autonomicznego modelu lodzi opartego na mikrokontrolerze STM32L476RG. Uklad ma samodzielnie wykrywac przeszkody przed dziobem oraz wykonywac manewr omijania przez sterowanie sterem i napedem.
+
+Projekt laczy cztery obszary:
+\begin{itemize}[leftmargin=1.2cm]
+    \item elektronika wbudowana (STM32, czujniki, aktuatory),
+    \item oprogramowanie czasu rzeczywistego (C + HAL),
+    \item mechanika modelu i integracja elementow,
+    \item przygotowanie dokumentacji produkcyjnej (BOM, PCB, testy).
+\end{itemize}
+
+\begin{importantbox}
+Projekt ma forme dokumentacji inzynierskiej gotowej do praktycznej realizacji po zakupie komponentow, wykonaniu mechaniki i przygotowaniu plytki PCB.
+\end{importantbox}
+
+\section{Zalozenia projektowe ukladu}
+
+W projekcie przyjeto nastepujace zalozenia techniczne:
+\begin{itemize}[leftmargin=1.2cm]
+    \item jednostka sterujaca: NUCLEO-L476RG (STM32L476RG),
+    \item czujnik przeszkod: HC-SR04,
+    \item naped: silnik DC + mostek H,
+    \item ster kierunku: serwomechanizm RC,
+    \item zasilanie rozdzielone logiczne i napedowe ze wspolna masa,
+    \item oprogramowanie modularne w jezyku C z HAL.
+\end{itemize}
+
+\subsection{Zalozenia funkcjonalne}
+
+System powinien realizowac:
+\begin{itemize}[leftmargin=1.2cm]
+    \item ruch prosty przy wolnej przestrzeni,
+    \item pomiar odleglosci przed lodzia,
+    \item zatrzymanie napedu po wykryciu przeszkody,
+    \item skanowanie lewo/prawo,
+    \item wybor korzystniejszego kierunku,
+    \item kontynuacje ruchu po manewrze.
+\end{itemize}
+
+\subsection{Mapowanie pinow przyjete w kodzie}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item HC-SR04: TRIG = PA0, ECHO = PA1,
+    \item Silnik PWM: TIM1\_CH1 (PA8),
+    \item Kierunek silnika: PB0/PB1,
+    \item Serwo: TIM2\_CH1 (PA15),
+    \item Timer pomiarowy HC-SR04: TIM3 (1 MHz).
+\end{itemize}
+
+\section{Schemat blokowy urzadzenia}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][6cm][c]{0.9\textwidth}{\centering
+    Miejsce na schemat blokowy\\
+    (STM32L476RG, HC-SR04, Servo, Motor Driver, Power)}}
+    \caption{Schemat blokowy projektowanego urzadzenia}
+    \label{fig:blokowy}
+\end{figure}
+
+\section{Szczegolowy opis dzialania urzadzenia}
+
+Po inicjalizacji GPIO i timerow system uruchamia petle sterowania. W kazdym cyklu odczytywany jest dystans z czujnika HC-SR04. Jezeli dystans jest wiekszy od progu bezpieczenstwa, lodz porusza sie prosto. Przy dystansie mniejszym lub rownym progowi bezpieczenstwa naped jest zatrzymany, a serwo wykonuje skan lewej i prawej strony. Nastepnie wybierany jest kierunek o wiekszej wolnej przestrzeni i ruch jest wznawiany.
+
+\subsection{Algorytm dzialania}
+
+\begin{enumerate}[leftmargin=1.2cm]
+    \item Start systemu i inicjalizacja peryferiow.
+    \item Pomiar odleglosci przed lodzia.
+    \item Porownanie odleglosci z progiem bezpieczenstwa.
+    \item Brak przeszkody: ruch do przodu i ster na wprost.
+    \item Przeszkoda: zatrzymanie silnika.
+    \item Skanowanie lewej strony i pomiar.
+    \item Skanowanie prawej strony i pomiar.
+    \item Wybor kierunku o wiekszej wolnej przestrzeni.
+    \item Wznowienie ruchu.
+    \item Powrot do kroku 2.
+\end{enumerate}
+
+\section{Analizy i symulacje logiczne}
+
+Na obecnym etapie wykonano symulacje scenariuszowe (logiczne), a nie symulacje CFD. Symulacje obejmuja:
+\begin{itemize}[leftmargin=1.2cm]
+    \item ruch prosty bez przeszkody,
+    \item wykrycie przeszkody,
+    \item skan lewo/prawo,
+    \item skret i kontynuacje ruchu.
+\end{itemize}
+
+\subsection{Bilans mocy (wartosci projektowe)}
+
+\begin{table}[H]
+\centering
+\caption{Szacunkowy pobor mocy poszczegolnych blokow}
+\label{tab:moc}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.5cm} >{\centering\arraybackslash}X}
+\toprule
+\textbf{Element} & \textbf{Napiecie} & \textbf{Prad} & \textbf{Uwagi} \\
+\midrule
+STM32L476RG       & \SI{3.3}{V} & \SI{80}{mA}   & logika sterowania \\
+HC-SR04           & \SI{5}{V}   & \SI{15}{mA}   & czujnik frontowy \\
+Serwo RC          & \SI{5}{V}   & \SI{300}{mA}  & piki do \SI{1000}{mA} \\
+Silnik DC         & \SI{7.4}{V} & \SI{1.5}{A}   & zalezne od obciazenia \\
+Mostek H          & \SI{7.4}{V} & \SI{50}{mA}   & elektronika wykonawcza \\
+\midrule
+\textbf{Razem}   & ---          & \textbf{ok. \SI{1.945}{A}} & bez piku serwa \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Schematy ideowe i PCB}
+
+\subsection{Stan aktualny}
+
+Przygotowano komplet dokumentacji projektowej PCB:
+\begin{itemize}[leftmargin=1.2cm]
+    \item specyfikacje polaczen i net class,
+    \item workflow wykonania w KiCad,
+    \item checkliste ERC/DRC/produkcja.
+\end{itemize}
+
+\subsection{Co pozostaje do wykonania}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item narysowanie finalnego schematu w KiCad,
+    \item wykonanie layoutu,
+    \item generacja Gerber i drill files,
+    \item testy prototypu plytki.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][6.5cm][c]{0.9\textwidth}{\centering Miejsce na schemat ideowy i widok PCB}}
+    \caption{Schemat ideowy i layout plytki PCB}
+    \label{fig:schemat_ideowy}
+\end{figure}
+
+\section{Schematy montazowe i mechanika}
+
+Koncepcja mechaniczna obejmuje kadlub z komora elektroniki, mocowania podzespolow oraz plan wydrukow 3D.
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Lokalizacja silnika i steru: rufa,
+    \item Lokalizacja akumulatora: centralnie i nisko,
+    \item Lokalizacja STM32 i PCB: komora elektroniki,
+    \item Lokalizacja HC-SR04: dziob, os pozioma,
+    \item Pokrywa: przezroczysta z uszczelnieniem.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][6.5cm][c]{0.9\textwidth}{\centering Miejsce na schemat montazowy / rzut CAD}}
+    \caption{Schemat montazowy urzadzenia}
+    \label{fig:montaz}
+\end{figure}
+
+\section{Kod sterujacy - struktura i fragmenty}
+
+Kod podzielono na moduly:
+\begin{itemize}[leftmargin=1.2cm]
+    \item \texttt{main.c} - inicjalizacja i petla glowna,
+    \item \texttt{sensor.c/.h} - pomiar odleglosci,
+    \item \texttt{motor.c/.h} - sterowanie napedem,
+    \item \texttt{servo.c/.h} - sterowanie sterem,
+    \item \texttt{navigation.c/.h} - logika omijania przeszkod,
+    \item \texttt{config.h} - stale i progi.
+\end{itemize}
+
+\begin{lstlisting}[style=CStyle, caption={Fragment petli glownej programu}]
+while (1)
+{
+    Navigation_Update(&g_navigation);
+    HAL_Delay(NAV_LOOP_DELAY_MS);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=CStyle, caption={Warunek decyzji i ruch do przodu}]
+if (front_distance > NAV_SAFE_DISTANCE_CM)
+{
+    Servo_Center(nav->servo);
+    Motor_Drive(nav->motor, MOTOR_DIRECTION_FORWARD,
+                MOTOR_CRUISE_SPEED_PERCENT);
+    return;
+}
+\end{lstlisting}
+
+\section{Zestawienie podzespolow i koszt (BOM)}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.5cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.8cm}}
+\caption{Zestawienie podzespolow (wersja robocza)} \\
+\toprule
+\textbf{Element} & \textbf{Ilosc} & \textbf{Cena [zl]} & \textbf{Uwagi} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Element} & \textbf{Ilosc} & \textbf{Cena [zl]} & \textbf{Uwagi} \\
+\midrule
+\endhead
+NUCLEO-L476RG & 1 & 0 / posiadany & zestaw uczelniany \\
+HC-SR04 & 1 & \underline{\hspace{2cm}} & zakup docelowy \\
+Silnik DC + sruba & 1 & \underline{\hspace{2cm}} & dobierany do kadluba \\
+Serwo RC & 1 & \underline{\hspace{2cm}} & ster kierunku \\
+Mostek H & 1 & \underline{\hspace{2cm}} & prad z zapasem \\
+Akumulator + przetwornice & 1 kpl. & \underline{\hspace{2cm}} & tor logiczny i napedowy \\
+Elementy druku 3D i montazu & 1 kpl. & \underline{\hspace{2cm}} & PETG/PLA, sruby, dystanse \\
+\midrule
+\textbf{Razem} & --- & \underline{\hspace{2cm}} & do uzupelnienia po zakupach \\
+\bottomrule
+\end{longtable}
+
+\section{Instrukcja uruchomienia i serwisu}
+
+\subsection{Uruchomienie}
+\begin{enumerate}[leftmargin=1.2cm]
+    \item Sprawdzic polaczenia i polaryzacje zasilania.
+    \item Wgrac firmware na STM32L476RG.
+    \item Wykonac testy: sensor, serwo, silnik (na sucho).
+    \item Wykonac test integracyjny omijania przeszkody.
+    \item Przejsc do testu na wodzie przy malej predkosci.
+\end{enumerate}
+
+\subsection{Serwis}
+\begin{itemize}[leftmargin=1.2cm]
+    \item kontrola uszczelnienia komory elektroniki,
+    \item kontrola luzow mechanizmu steru,
+    \item kontrola temperatury mostka H i silnika,
+    \item kontrola stanu przewodow i zlacz.
+\end{itemize}
+
+\section{Stan realizacji i kolejne kroki}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Gotowe: kod, dokumentacja, scenariusze symulacyjne, plan mechaniki i PCB.
+    \item Do wykonania: finalne PCB, modele CAD/STL, zakupy i testy fizyczne.
+    \item Do walidacji: skutecznosc omijania przeszkod i stabilnosc zasilania.
+\end{itemize}
+
+\begin{importantbox}
+Aktualna wersja raportu jest zgodna z zawartoscia repozytorium i moze byc bezposrednio rozwijana o wyniki testow, zrzuty z KiCad oraz rendery CAD.
+\end{importantbox}
+
+\appendix
+\section{Mapa plikow projektowych}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Kod: \texttt{/main.c, /sensor.c, /motor.c, /servo.c, /navigation.c, /config.h}
+    \item Dokument glowny: \texttt{/project\_assets/DOKUMENT\_GLOWNY.md}
+    \item Symulacja: \texttt{/project\_assets/symulacja/}
+    \item Mechanika: \texttt{/project\_assets/mechanika/}
+    \item Zakupy i BOM: \texttt{/project\_assets/zakupy/}
+    \item PCB: \texttt{/project\_assets/plytka\_pcb/}
+\end{itemize}
+
+\end{document}
