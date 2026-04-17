@@ -58,7 +58,13 @@ Expected names:
 Install dependencies:
 
 ```bash
-pip install trimesh pyglet
+pip install trimesh "pyglet<2"
+```
+
+If your scene uses smooth shaded meshes and throws scipy-related errors, install:
+
+```bash
+pip install scipy
 ```
 
 Run:

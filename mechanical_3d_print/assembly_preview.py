@@ -80,7 +80,7 @@ def main():
 
     print("Opening 3D assembly preview window...")
     print("Tip: put exported STL files into mechanical_3d_print/stl")
-    scene.show()
+    scene.show(smooth=False)
 
 
 if __name__ == "__main__":
